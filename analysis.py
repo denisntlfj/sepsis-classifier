@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from enum import Enum
 
 import pandas as pd
@@ -14,8 +13,16 @@ class DataSet():
     scaler = StandardScaler()
     lda = LinearDiscriminantAnalysis()
 
-    def __init__(self, file):
-        self.df = pd.read_csv(file)
+    def __init__(self, data):
+        '''
+        Args:
+                data: pandas dataframe, file or path to a file.
+        '''
+        if isinstance(data, pd.DataFrame):
+            self.df = data
+        else:
+            self.df = pd.read_csv(data)
+
         self.X = self.df.iloc[:,1:]
         self.y = self.df.iloc[:,0]
         self.init_calculations()
@@ -23,7 +30,7 @@ class DataSet():
     def init_calculations(self):
         self.acc = self.evaluate(True)
 
-    def sample(self):
+    def sample(self):#needed for entering tested patient data
         keys = self.df.keys()[1:]
         empty_dict = {key: [0.0] for key in keys}
         empty_df = pd.DataFrame(empty_dict)
@@ -33,11 +40,7 @@ class DataSet():
         y_true = []
         y_pred = []
 
-        #if df.shape[0] <= 60:
-        #
         split_method = LeaveOneOut()
-        #else:
-        #	split_method = KFold()
 
         for train_idx, test_idx in split_method.split(self.X):
             X_train, X_test = self.X.iloc[train_idx], self.X.iloc[test_idx]
@@ -73,3 +76,7 @@ class DataSet():
             )
 
         return str
+
+
+#ds = DataSet('newdata2.csv')
+#print(ds.evaluate())
