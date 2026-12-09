@@ -1,12 +1,27 @@
-saving the editing table
+Running:
+	install components
+
+UI:
+	saving the editing table
+	on edit: hide old calculations
+	on change after prediction is done hide prev result
+	fix alignment
+
+analysis:
+	bring back qda as an option
+	search best reg_param/shrinkage
+	optional full eval report
+
 build (CI/CD)
 
-excel support
-try increasing reg_param (cov matrix rank warning)
-bring back qda as an option
-k-fold on larger sample
+extra features:
+	excel support
+	include prediciton probability
+	k-fold on larger sample
 
 incorrect data handling:                                                                    
--duplicates                                                                                     
--wrong format                                                                                   
--reocurring column names                                                                        
+	duplicates                                                                                     
+	wrong format                                                                                   
+	reocurring column names                                                                        
+	test cyrillic and non unicode characters
+	out of spreadsheet boundaries values (esp. in excel)
